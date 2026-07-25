@@ -700,14 +700,14 @@ configure_ufw() {
 
   read -r -a tcp_ports <<< "$TCP_PORTS"
   for port in "${tcp_ports[@]}"; do
-    ufw allow "${port}/tcp" comment "safevps:tcp"
-    record_ufw_rule "allow" "in" "${port}/tcp" "safevps:tcp"
+    ufw allow "${port}/tcp" comment "TCP"
+    record_ufw_rule "allow" "in" "${port}/tcp" "TCP"
   done
 
   read -r -a udp_ports <<< "$UDP_PORTS"
   for port in "${udp_ports[@]}"; do
-    ufw allow "${port}/udp" comment "safevps:udp"
-    record_ufw_rule "allow" "in" "${port}/udp" "safevps:udp"
+    ufw allow "${port}/udp" comment "UDP"
+    record_ufw_rule "allow" "in" "${port}/udp" "UDP"
   done
 
   if [[ "$BLOCK_MAIL_OUT" == "1" ]]; then
